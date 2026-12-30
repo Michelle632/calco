@@ -1,10 +1,17 @@
 import { render } from 'preact';
+import { effect } from '@preact/signals';
 import '@fontsource-variable/anybody/standard.css';
 import '@fontsource-variable/atkinson-hyperlegible-next';
 import '@fontsource/covered-by-your-grace';
 import './styles.css';
 import { App } from './ui/App';
-import { listening, opening, restore, stage } from './store';
+import { listening, opening, restore, shared, song, stage } from './store';
+
+const homeTitle = document.title;
+effect(() => {
+  const title = song.value?.title ?? shared.value?.song;
+  document.title = title ? `${title} – Calco` : homeTitle;
+});
 
 let touched = false;
 for (const type of ['pointerdown', 'keydown', 'drop']) addEventListener(type, () => (touched = true), { once: true });
