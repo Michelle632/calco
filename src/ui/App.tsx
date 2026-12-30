@@ -225,6 +225,16 @@ function Finder() {
   };
   const left = s.listening.value;
   const pick = chosen.value;
+  const details = useRef<HTMLParagraphElement>(null);
+  const returnTo = useRef<Found | null>(null);
+  const result = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (pick) details.current?.focus();
+    else if (returnTo.current) {
+      (result.current ?? document.getElementById('song-search'))?.focus();
+      returnTo.current = null;
+    }
+  }, [pick]);
   return (
     <div class="finder">
       <form onSubmit={search} role="search">
@@ -243,7 +253,7 @@ function Finder() {
         <ul class="results">
           {found.value.map((f) => (
             <li key={`${f.title}|${f.artist}|${f.year}`}>
-              <button onClick={() => (chosen.value = f)}>
+              <button ref={returnTo.current === f ? result : undefined} onClick={() => (chosen.value = f)}>
                 <strong>{f.title}</strong>
                 <span>{f.artist}</span>
                 <span class="year">{f.year}</span>
@@ -254,7 +264,7 @@ function Finder() {
       )}
       {pick && (
         <div class="listen">
-          <p class="picked"><strong>{pick.title}</strong> {pick.artist} {pick.store && <a href={pick.store} target="_blank" rel="noopener">Apple Music</a>}</p>
+          <p class="picked" ref={details} tabIndex={-1}><strong>{pick.title}</strong> {pick.artist} {pick.store && <a href={pick.store} target="_blank" rel="noopener">Apple Music</a>}</p>
           {left !== null ? (
             <div class="work" role="status">
               <p>{t('listenLeft', Math.ceil(left))}</p>
@@ -267,7 +277,7 @@ function Finder() {
                 <li><p>{t('step1')}</p><a class="button" href={youtubeUrl(pick)} target="_blank" rel="noopener">{t('openYoutube')}</a></li>
                 <li><p>{t(canListen() ? 'step2' : 'noListen')}</p>{canListen() && <button class="main" onClick={() => s.listen(pick)}>{t('listen')}</button>}</li>
               </ol>
-              <button class="plain" onClick={() => (chosen.value = null)}>{t('back')}</button>
+              <button class="plain" onClick={() => { returnTo.current = pick; chosen.value = null; }}>{t('back')}</button>
             </>
           )}
         </div>
