@@ -28,7 +28,8 @@ The optional TONE3000 key (`.env.example`) is not needed to work on the app.
 | --- | --- |
 | `src/ui/` | Screens and controls (Preact) |
 | `src/store.ts` | State, and the actions of the interface |
-| `src/i18n.ts` | Every text, in English and Spanish side by side |
+| `src/i18n.ts` | Language choice, lookup and number formatting |
+| `src/locales/` | Interface text and amp descriptions, one file per language |
 | `src/dsp/` | Separation, tone features, matching, delay detection, WAV and zip writing |
 | `src/workers/` | Separation and analysis off the main thread |
 | `src/share.ts` | Sounds shared by link |
@@ -37,10 +38,22 @@ The optional TONE3000 key (`.env.example`) is not needed to work on the app.
 
 ## Guidelines
 
-- Every user-facing text goes in `src/i18n.ts`, in English and Spanish.
+- Every user-facing text goes in `src/locales/`. English (`src/locales/en.ts`) is the source of truth for keys.
 - Keep the app private by design: audio is processed in the browser and never uploaded.
 - Respect third-party material: see [THIRD_PARTY.md](THIRD_PARTY.md). Do not add captures, impulse responses or audio whose licence does not allow it.
 - For anything bigger than a fix, open an issue first so we agree on the approach.
+
+## Languages
+
+To change existing wording, edit the matching file in `src/locales/`.
+
+To add a language:
+
+1. Copy `src/locales/en.ts` to `src/locales/<code>.ts`, using a short code such as `fr` or `pt-BR`.
+2. Set `name` to the native language name, then translate every `text` and `amps` string. Keep keys and placeholders such as `{0}` unchanged; you may move a placeholder if the sentence needs a different order.
+3. Keep `satisfies Text` and `satisfies AmpText` (see `src/locales/es.ts`) so TypeScript catches missing keys.
+
+Calco loads every `src/locales/<code>.ts` file automatically. You do not need to edit any other file. `npm test` checks that each locale is complete.
 
 ## Good places to start
 

@@ -10,6 +10,8 @@
 
 *Calco* is Spanish for a carbon copy.
 
+Want to help? Check the [`good first issue`](https://github.com/leofdezzz/calco/labels/good%20first%20issue) list for tests, accessibility, docs and translations, and read [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## What it does
 
 1. **Takes any song.** Search by name, open it on YouTube, and Calco listens to that tab for 30 seconds. Or use an audio file of your own.

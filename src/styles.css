@@ -17,9 +17,11 @@ a { color: inherit; text-underline-offset: 0.2em; }
 [hidden] { display: none !important; }
 
 .desk { min-height: 100vh; display: flex; flex-direction: column; padding: 0 var(--gutter); }
-header { width: 100%; max-width: 1320px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 18px 0; color: var(--white); }
+header { width: 100%; max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; padding: 18px 0; color: var(--white); }
 .wordmark { font: 900 1.9rem/1 var(--display); font-stretch: 150%; text-decoration: none; }
-nav { display: flex; gap: 24px; align-items: center; }
+nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 24px; align-items: center; margin-left: auto; }
+nav a { white-space: nowrap; }
+header select.lang { padding: 6px 8px; max-width: min(12em, 100%); }
 main { flex: 1; width: 100%; max-width: 1320px; margin: 0 auto; }
 footer { color: var(--white); padding: 28px 0; font-size: 0.95rem; max-width: 1320px; width: 100%; margin: 0 auto; }
 .is-traced footer, .is-shared footer { padding-bottom: 130px; }
@@ -220,6 +222,9 @@ dialog p { margin: 22px 0; }
   .switch button { padding: 15px 12px; font-size: 1rem; }
   .is-traced footer { padding-bottom: 190px; }
   .knob-label { font-size: 0.9rem; }
+  .wordmark { font-size: 1.55rem; }
+  nav { gap: 12px; }
+  header select.lang { max-width: min(11em, 100%); padding: 5px 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

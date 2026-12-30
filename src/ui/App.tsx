@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef } from 'preact/hooks';
 import { CABS, RIFFS } from '../catalog';
 import { BANDS, center } from '../dsp/features';
 import { EQ, EQ_LIMIT, responseDb } from '../dsp/eq';
-import { lang, num, setLang, t } from '../i18n';
+import { ampBlurb, lang, languages, num, setLang, t } from '../i18n';
 import * as s from '../store';
 import { DELAY_MAX, DELAY_MIN } from '../share';
 import { canListen } from '../audio/listen';
@@ -81,9 +81,11 @@ export function App() {
       <header>
         <a class="wordmark" href="./">Calco</a>
         <nav>
-          <button class="plain" onClick={() => setLang(lang.value === 'es' ? 'en' : 'es')} lang={lang.value === 'es' ? 'en' : 'es'}>
-            {lang.value === 'es' ? 'English' : 'Español'}
-          </button>
+          <select class="lang" aria-label={t('language')} value={lang.value} onChange={(e) => setLang(e.currentTarget.value)}>
+            {languages.map((l) => (
+              <option key={l.code} value={l.code}>{l.name}</option>
+            ))}
+          </select>
           <a href={REPO}>{t('source_code')}</a>
         </nav>
       </header>
@@ -444,7 +446,7 @@ function RigSheet() {
         <AmpDrawing amp={amp} cab={s.cabId.value} />
         <div class="rig-name">
           <h3>{amp.name}</h3>
-          <p>{amp.character[lang.value]}{amp.setting && `, ${t(amp.setting === 'low' ? 'gainLow' : 'gainHigh')}`}</p>
+          <p>{ampBlurb(amp.id)}{amp.setting && `, ${t(amp.setting === 'low' ? 'gainLow' : 'gainHigh')}`}</p>
           {amp.tone && (
             <div class="t3k-tone">
               {amp.tone.images?.[0] && <img src={amp.tone.images[0]} alt="" crossorigin="anonymous" />}

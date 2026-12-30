@@ -519,7 +519,7 @@ async function addAmp(a: Pick<Amp, 'id' | 'name' | 'json' | 'tone' | 'models' | 
     await ask({ type: 'learn', amp: a.id, hasCab, json: a.json, riffs });
     extraAmps.value = [
       ...extraAmps.value.filter((x) => x.id !== a.id),
-      { style: 'head', cloth: 'mesh', character: { en: 'Added by you', es: 'Añadido por ti' }, ...a },
+      { style: 'head', cloth: 'mesh', ...a },
     ];
     if (stem.value) {
       const res = await ask<MatchReply>({ type: 'match', audio: mono(await resample(stem.value)) });
