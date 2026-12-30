@@ -547,12 +547,12 @@ function Dock() {
   }, [live]);
   return (
     <aside class={`dock dock-${side}`} aria-label={t('playing')}>
-      <button id="player" class="play" onClick={s.togglePlay} aria-label={t(s.playing.value ? 'stop' : 'play')}>
+      <button id="player" class="play" onClick={s.togglePlay} aria-label={t(s.playing.value ? 'stop' : 'play')} aria-keyshortcuts="Space">
         <svg viewBox="0 0 24 24" aria-hidden="true">{s.playing.value ? <rect x="5" y="5" width="14" height="14" /> : <path d="M6 3.5L20.5 12L6 20.5Z" />}</svg>
       </button>
-      {s.stage.value === 'traced' && <div class="switch" role="group">
-        <button class="to-record" aria-pressed={side === 'record'} onClick={() => s.hear('record')}>{t('record')}</button>
-        <button class="to-rig" aria-pressed={side === 'rig'} onClick={() => s.hear('rig')}>{t('yourRig')}</button>
+      {s.stage.value === 'traced' && <div class="switch" role="group" aria-label={`${t('record')} / ${t('yourRig')}`}>
+        <button class="to-record" aria-pressed={side === 'record'} aria-keyshortcuts="X" onClick={() => s.hear('record')}>{t('record')}</button>
+        <button class="to-rig" aria-pressed={side === 'rig'} aria-keyshortcuts="X" onClick={() => s.hear('rig')}>{t('yourRig')}</button>
       </div>}
       {side === 'record' ? (
         <div class="dock-options">
